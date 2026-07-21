@@ -18,6 +18,8 @@
 
 The public Pages deployment includes `robots.txt`, `sitemap.xml`, canonical links, route-level titles/descriptions, and Open Graph/Twitter metadata. For the current resume deployment these use `https://cricverse-97b.pages.dev`. If a custom domain is added later, set `VITE_SITE_URL` to that origin in Cloudflare Pages, update the sitemap and robots files, then redeploy before submitting the new sitemap to Google Search Console.
 
+Google Search Console ownership is verified by the checked-in `frontend/public/google744bd9197bd74ee8.html` file. Keep this file deployed permanently. After Google confirms ownership, submit `https://cricverse-97b.pages.dev/sitemap.xml` in Search Console.
+
 ## Database access
 
 - Keep the migration credential separate from the runtime API/worker credential.
