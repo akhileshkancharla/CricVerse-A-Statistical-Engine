@@ -14,6 +14,10 @@
 4. The deployed tab title is `CricVerse — Cricket Intelligence`; the favicon is the repository-owned cricket-ball mark, so no external icon or image configuration is needed.
 5. Start `Dockerfile.worker` for each queued ingestion, analytics, or metadata job. It deliberately includes the checked-in `data/` snapshot. For a long-running production pipeline, replace this release bootstrap with object storage plus a monitored scheduler. Never run jobs inside HTTP requests.
 
+## Public discovery and SEO
+
+The public Pages deployment includes `robots.txt`, `sitemap.xml`, canonical links, route-level titles/descriptions, and Open Graph/Twitter metadata. For the current resume deployment these use `https://cricverse-97b.pages.dev`. If a custom domain is added later, set `VITE_SITE_URL` to that origin in Cloudflare Pages, update the sitemap and robots files, then redeploy before submitting the new sitemap to Google Search Console.
+
 ## Database access
 
 - Keep the migration credential separate from the runtime API/worker credential.

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cricverse-97b.pages.dev/sitemap.xml
