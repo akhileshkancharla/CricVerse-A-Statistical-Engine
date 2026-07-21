@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: cricverse-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /ready
+    preDeployCommand: python -m alembic upgrade head
+    autoDeployTrigger: commit
+    envVars:
+      - key: CRICVERSE_DATABASE_URL
+        sync: false
+      - key: CRICVERSE_MIGRATION_DATABASE_URL
+        sync: false
+      - key: CRICVERSE_OPERATOR_TOKEN
+        generateValue: true
+      - key: CRICVERSE_CORS_ORIGINS
+        sync: false
+      - key: CRICVERSE_ENVIRONMENT
+        value: production

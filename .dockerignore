@@ -1,0 +1,16 @@
+.env
+.git
+.github
+.pytest_cache
+__pycache__
+*.py[cod]
+*.egg-info
+archive
+frontend/node_modules
+frontend/dist
+frontend/test-results
+frontend/playwright-report
+tests
+docs
+PROJECT_CHECKLIST.md
+GIT_HISTORY_PLAN.md

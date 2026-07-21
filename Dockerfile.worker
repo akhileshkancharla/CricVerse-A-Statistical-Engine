@@ -1,0 +1,11 @@
+FROM python:3.12-slim AS runtime
+
+WORKDIR /app
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+RUN useradd --create-home --uid 10001 cricverse
+COPY pyproject.toml README.md alembic.ini ./
+COPY backend ./backend
+COPY data ./data
+RUN pip install --no-cache-dir .
+USER cricverse
+CMD ["python", "-m", "backend.tools.worker"]
