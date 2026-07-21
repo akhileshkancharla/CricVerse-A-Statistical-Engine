@@ -1,0 +1,12 @@
+import axios from 'axios'
+export const api = axios.create({ baseURL: import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000/api/v1' })
+export const search = (q: string) => api.get('/search', { params: { q } })
+export const players = (q?: string) => api.get('/players', { params: q ? { q } : {} })
+export const venues = () => api.get('/venues')
+export const teams = () => api.get('/teams')
+export const player = (id: string) => api.get(`/players/${id}`)
+export const prsExplorer = (q?: string) => api.get('/prs', { params: q ? { q } : {} })
+export const venue = (id: string) => api.get(`/venues/${id}`)
+export const tactical = (payload: object) => api.post('/tactical-xi/recommendations', payload)
+export const fantasy = (payload: object) => api.post('/fantasy/recommendations', payload)
+export const claim = (payload: object) => api.post('/claims/evaluate', payload)
