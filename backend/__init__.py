@@ -1,0 +1,1 @@
+"""CricVerse backend package."""
