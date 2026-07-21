@@ -9,7 +9,7 @@ db-down:
 	docker compose down
 
 migrate:
-	CRICVERSE_DATABASE_URL=$(LOCAL_DATABASE_URL) python -m alembic upgrade head
+	CRICVERSE_DATABASE_URL=$(LOCAL_DATABASE_URL) CRICVERSE_MIGRATION_DATABASE_URL=$(LOCAL_DATABASE_URL) python -m alembic upgrade head
 
 api:
 	python -m uvicorn backend.gateway.main:app --reload

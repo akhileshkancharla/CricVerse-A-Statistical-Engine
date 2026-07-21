@@ -23,7 +23,7 @@ The gateway owns HTTP concerns only: contracts, validation, errors, trace IDs an
 
 - Cricsheet YAML in `data/` is canonical for matches, innings and deliveries.
 - `data/reference/sportsmonk-players.json` is a provider metadata snapshot. It supplies portraits, roles and styles only after an auditable reviewed mapping to a canonical Cricsheet player. Curated mapping commands are explicit, deterministic review operations; there is no runtime fuzzy merge.
-- `archive/release-2-supabase.backup` is retained only as a quarantined historical artifact. The application neither imports nor queries it.
+- Historical database backups are excluded from Git and runtime. Keep them only in access-controlled external archival storage if retention is required; the application neither imports nor queries them.
 - Name matching never silently merges databases. Import → candidate proposal → human identity resolution is mandatory.
 
 ## Repository layout
