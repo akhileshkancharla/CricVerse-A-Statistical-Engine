@@ -8,7 +8,18 @@ import AnalyticsChart from '../components/analytics/AnalyticsChart.vue'
 import PlayerIdentity from '../components/player/PlayerIdentity.vue'
 const route=useRoute(),data=ref<any>(),loading=ref(false),message=ref('')
 async function load(id:string){loading.value=true;message.value='';try{data.value=(await player(id)).data}catch{message.value='No player analytics are available for this selection.'}finally{loading.value=false}}
-watch(()=>route.params.id,id=>{if(typeof id==='string')load(id)},{immediate:true})
+watch(() => route.params.id, id => {
+  if (typeof id === 'string' && id.length > 0) {
+    load(id)
+    return
+  }
+  // Vue Router represents an omitted optional parameter as an empty string.
+  // Do not turn `/player` into a request for `/players/`, whose list response
+  // is not a player-insights response.
+  data.value = undefined
+  loading.value = false
+  message.value = ''
+}, { immediate: true })
 const kpis=computed(()=>data.value?[{label:'Career runs',value:data.value.career.batting_runs,note:'legal-ball batting'},{label:'Strike rate',value:data.value.career.strike_rate??'—',note:'career'},{label:'Wickets',value:data.value.career.bowling_wickets,note:'bowler-attributed'},{label:'Batting PRS',value:data.value.prs?.batting??'—',note:`${data.value.prs?.sample_balls??0} sample balls`}]:[])
 const radar=computed(()=>({type:'radar' as const,data:{labels:['Runs','Strike rate','Wickets','Batting PRS','Bowling PRS'],datasets:[{data:[data.value?.career.batting_runs??0,data.value?.career.strike_rate??0,data.value?.career.bowling_wickets??0,data.value?.prs?.batting??0,data.value?.prs?.bowling??0],backgroundColor:'rgba(255,255,255,.16)',borderColor:'#fff',pointBackgroundColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{r:{grid:{color:'rgba(255,255,255,.18)'},angleLines:{color:'rgba(255,255,255,.18)'},pointLabels:{color:'#e5e7eb'}}}}}))
 const pressure=computed(()=>{const splits=data.value?.pressure_splits??[];return {type:'bar' as const,data:{labels:splits.map((s:any)=>`${s.discipline} / ${s.zone}`),datasets:[{label:'Balls',data:splits.map((s:any)=>s.balls),backgroundColor:'rgba(176,199,214,.86)',borderRadius:5}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#e5e7eb'},grid:{display:false}},y:{ticks:{color:'#e5e7eb'},grid:{color:'rgba(255,255,255,.12)'}}}}} })

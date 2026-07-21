@@ -16,6 +16,12 @@ test('navigation exposes the Pressure Resistance Model explorer', async ({ page 
   await expect(page.getByRole('heading', { name: 'Pressure Resistance Explorer' })).toBeVisible()
 })
 
+test('player landing route renders without requesting an empty player identifier', async ({ page }) => {
+  await page.goto('/player')
+  await expect(page.getByRole('heading', { name: 'Player Insight Hub' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Find a player to begin' })).toBeVisible()
+})
+
 test('PRM presents verified player metadata and doughnut-only comparison', async ({ page }) => {
   await page.route('**/api/v1/prs*', route => route.fulfill({ json: {
     algorithm_version: 'prs-v1',
